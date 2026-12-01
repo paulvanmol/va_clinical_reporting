@@ -12,7 +12,7 @@
 
 /* ---- 1. Settings: adapt to your environment -------------------- */
 %let datapath = /home/student/va_clinical_reporting;
-%let caslib   = Public;          /* use CASUSER for sensitive study data */
+%let caslib   = casuser;          /* use CASUSER for sensitive study data */
 
 options dlcreatedir;
 libname vaclinic "&datapath/sasdata";
