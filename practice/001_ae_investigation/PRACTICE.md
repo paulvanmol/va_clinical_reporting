@@ -129,8 +129,8 @@ Open these subjects:
 - Add **drop-down lists** as page controls on Study Site Identifier, AE Severity, Causality and Serious Event.
 - Add actions: bar chart filters the preferred-term chart and the crosstab.
 - Add a page link from the SOC chart to the Subject Profile page.
+- Add a Rank to the Bar Chart Body System Organ Class (Show only top 10).
 
-❓ *Which system organ classes show the clearest difference between placebo and xanomeline?* (General disorders and Skin disorders: application-site events.) Filter on `application site` terms and check M1_08.
 
 ---
 
@@ -138,6 +138,7 @@ Open these subjects:
 
 Filter on **AE Severity = SEVERE**, **Causality = PROBABLE** or **POSSIBLE**. Double-click a system organ class to reach the Subject Profile page.
 
+❓ *Which system organ classes show the clearest difference between placebo and xanomeline?* (General disorders and Skin disorders: application-site events.) Filter on `application site` terms and check M1_08.
 ---
 
 ## Exercise R – Reconciliation checkpoint ⭐
