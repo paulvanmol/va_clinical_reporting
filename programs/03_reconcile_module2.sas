@@ -71,6 +71,6 @@ run;
 /* SYSINFO bits: 4096 values unequal, 64/128 observation only in one table,
    1024/2048 variable only in one table, 8192 type conflict, 16384/32768 fatal */
 %let cmp = &sysinfo;
-%if %sysfunc(band(&cmp, 4096+64+128+1024+2048+8192+16384+32768)) = 0 %then
-   %put NOTE: DOUBLE PROGRAMMING PASSED - SAS and Python ADEDISH agree.;
-%else %put ERROR: DOUBLE PROGRAMMING FAILED - SYSINFO=&cmp.. Check PROC COMPARE output.;
+%if %sysfunc(band(&cmp, 4096+64+128+1024+2048+8192+16384+32768)) = 0 %then %do;
+   %put NOTE: DOUBLE PROGRAMMING PASSED - SAS and Python ADEDISH agree.;%end;
+%else %do; %put ERROR: DOUBLE PROGRAMMING FAILED - SYSINFO=&cmp.. Check PROC COMPARE output.; %end;
