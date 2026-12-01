@@ -51,21 +51,21 @@ quit;
 
 /* ---- 5. Load to CAS and promote -------------------------------- */
 cas mysession;
-%macro load2cas(ds=, caslib=&caslib, casout=);
+%macro load2cas(ds=, incaslib=casuser, outcaslib=casuser, casout=);
    %if &casout= %then %let casout=%upcase(%scan(&ds,2,.));
    proc casutil;
-      droptable casdata="&casout" incaslib="&caslib" quiet;
-      load data=&ds outcaslib="&caslib" casout="&casout" promote;
-      save casdata="&casout" incaslib="&caslib" outcaslib="&caslib"
+      droptable casdata="&casout" incaslib="&incaslib" quiet;
+      load data=&ds outcaslib="&outcaslib" casout="&casout" promote;
+      save casdata="&casout" incaslib="&incaslib" outcaslib="&outcaslib"
            casout="&casout..sashdat" replace;
    quit;
 %mend;
-%load2cas(ds=vaclinic.adsl)
-%load2cas(ds=vaclinic.adae)
-%load2cas(ds=vaclinic.advs)
-%load2cas(ds=vaclinic.adlbc)
-%load2cas(ds=vaclinic.adlbhy)
-%load2cas(ds=vaclinic.adedish)
+%load2cas(ds=vaclinic.adsl,incaslib=&caslib,outcaslib=&caslib)
+%load2cas(ds=vaclinic.adae,incaslib=&caslib,outcaslib=&caslib)
+%load2cas(ds=vaclinic.advs,incaslib=&caslib,outcaslib=&caslib)
+%load2cas(ds=vaclinic.adlbc,incaslib=&caslib,outcaslib=&caslib)
+%load2cas(ds=vaclinic.adlbhy,incaslib=&caslib,outcaslib=&caslib)
+%load2cas(ds=vaclinic.adedish,incaslib=&caslib,outcaslib=&caslib)
 cas mysession terminate;
 
 /*--------------------------------------------------------------------
@@ -76,3 +76,4 @@ cas mysession terminate;
 
   Dates are then character (ISO yyyy-mm-dd). Labels are not set.
 --------------------------------------------------------------------*/
+
