@@ -8,7 +8,7 @@ Each exercise has:
 - 🤖 **Copilot path**: type the prompt in *Ask SAS Viya Copilot*, then check what Copilot built. Copilot must be activated by your administrator.
 - ✅ **Check**: compare your result with [`SOLUTIONS.md`](SOLUTIONS.md). Every number there has a check id (M1_01 …) that SAS recomputes in `programs/03_reconcile_module1.sas`.
 
-> **Population for all AE pages:** safety population, treatment-emergent AEs: `SAFFL = Y` and `TRTEMFL = Y`. Set it as a **report filter** on ADAE. Never make it a prompt a reader can switch off.
+> **Population for all AE pages:** safety population, treatment-emergent AEs: `SAFFL = Y` and `TRTEMFL = Y`. Set it as a **Data filter** on ADAE. Never make it a prompt a reader can switch off.
 
 > Menu names can differ slightly between SAS Viya releases. If something is not where described, right-click the object or check the right-hand panes (Options, Roles, Actions, Filters).
 
@@ -18,7 +18,7 @@ Each exercise has:
 
 1. In SAS Studio, run `programs/01_load_data_to_cas.sas`. It loads `ADSL`, `ADAE` (and the Module 2 tables) to the `Public` caslib. In a shared environment use `CASUSER` for study data.
 2. In **SAS Visual Analytics** choose **New report** → **Add data** and select `ADSL` and `ADAE` from the caslib.
-   *Fallback without SAS code:* **Import → Local files**, select `data/adsl.csv` and `data/adae.csv`, and rename data items with [`DATA_DICTIONARY.md`](DATA_DICTIONARY.md).
+   *Optional: Fallback without SAS code:* **Import → Local files**, select `data/adsl.csv` and `data/adae.csv`, and rename data items with [`DATA_DICTIONARY.md`](DATA_DICTIONARY.md).
 3. Save the report as **Clinical Trials Adverse Events**.
 
 ---
@@ -39,8 +39,8 @@ Each exercise has:
 ---
 
 ## Exercise 2 – Page "Demography" (ADSL)
-🖱️Rename the Page1 to Demography.
-🖱️Build automatic charts of **Race**, **Sex** and **Ethnicity** × **Subject Count**, with **Actual Treatment** (`TRT01A`) as group. Add a **box plot** of **Age** by **Sex**.
+- 🖱️Rename the Page1 to Demography.
+- 🖱️Build automatic charts of **Race**, **Sex** and **Ethnicity** × **Subject Count**, with **Actual Treatment** (`TRT01A`) as group. Add a **box plot** of **Age** by **Sex**.
 - 🤖 `create bar charts of race, sex and ethnicity by distinct count of usubjid grouped by Actual Treatment`
 - 🤖 `Add a boxplot of Age by Sex`
 
