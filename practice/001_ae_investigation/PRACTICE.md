@@ -39,20 +39,25 @@ Each exercise has:
 ---
 
 ## Exercise 2 – Page "Demography" (ADSL)
-- 🖱️Rename the Page1 to Demography.
-- 🖱️Build automatic charts of **Race**, **Sex** and **Ethnicity** × **Subject Count**, with **Actual Treatment** (`TRT01A`) as group. Add a **box plot** of **Age** by **Sex**.
-- 🤖 `create bar charts of race, sex and ethnicity by distinct count of usubjid grouped by Actual Treatment`
-- 🤖 `Add a boxplot of Age by Sex`
+1.🖱️Rename the Page1 to Demography.
+2.🖱️Build automatic charts of **Race**, **Sex** and **Ethnicity** × **Subject Count**, with **Actual Treatment** (`TRT01A`) as group. 
+3.🖱️Add a **box plot** of **Age** by **Sex**.
 
-⚠️ Notice that the Colors of Treatment may not be consistent. (on Ethnicity, High Dose used Orange instead of Green as data color). You can ask Copilot to change the order of the data colors in the Etnicity bar chart.
+1. 🤖 `create bar charts of race, sex and ethnicity by distinct count of usubjid grouped by Actual Treatment`
+2. 🤖 `Add a boxplot of Age by Sex`
+
+⚠️ Notice that the Colors of Treatment may not be consistent. (on Ethnicity, High Dose used Orange instead of Green as data color). 
+🤖 `Change Treatment High dose/Low dose data colors in the Etnicity bar chart to be consitent with the other bar charts.`
 
 ✅ Check M1_01: Placebo: 86 / High Dose: 84 / Low Dose: 84 subjects per Treatment or arm.
 
 ---
 
 ## Exercise 3 – Page "Arm Planned vs Actual" (ADSL)
-Add a new page, rename it to: Arm Planned vs Actual.
-Build two bar charts: **Planned Treatment** (`TRT01P`) × Subject Count and **Actual Treatment** (`TRT01A`) × Subject Count. Add a **list table** with `USUBJID`, `TRT01P` and `TRT01A`. Use automatic actions on all objects.
+1. Add a new page, rename it to: Arm Planned vs Actual.
+2. Build two bar charts: **Planned Treatment** (`TRT01P`) × Subject Count and **Actual Treatment** (`TRT01A`) × Subject Count. 
+3. Add a **list table** with `USUBJID`, `TRT01P` and `TRT01A`. Use automatic actions on all objects.
+
 🤖 `create bar chart of Actual Treatment (trt01a) vs Planned Treatment (trt01P)`
 
 ❓ *Which subjects received a different treatment than planned?*
@@ -63,14 +68,17 @@ Build two bar charts: **Planned Treatment** (`TRT01P`) × Subject Count and **Ac
 ## Exercise 4 – Page "Arm by Sex" (ADSL)
 
 🖱️ Use ADSL Data Source, Select a **Bar chart.** Category: Actual Treatment. Measure: Subject Count. Group: Sex. Direction: horizontal.
+
 🤖 `Use Data Source ADSL to create bar chart of Actual Treatment (trt01a) group by Sex and measure Subject Count`
-> ⚠️ If the bars add up to about 1100 (or 1191), the chart uses Frequency on `ADAE` instead of Subject Count on `ADSL`.
+> ⚠️ If the bars add up to about Placebo(40+25), the chart uses Subject Count on `ADAE` instead of Subject Count on `ADSL`.
 
 ---
 
 ## Exercise 5 – Page "AE Severity by Subject" (ADAE)
 
 🖱️ **Bar chart.** Category: AE Severity. Measure: Subject Count. Group: Actual Treatment.
+
+🖱️ **Crosstab.** Columns: AE Severity. Measure: Subject Count. Rows: Actual Treatment. Add Totals to the Object properties. (or Duplicate Bar Chart as Crosstab, change Role assignment of Severity to Columns)
 
 🤖 `in a new page create a bar chart for AE severity by unique subject id (distinct count) and actual treatment`
 
@@ -80,25 +88,27 @@ Build two bar charts: **Planned Treatment** (`TRT01P`) × Subject Count and **Ac
 
 ## Exercise 6 – Page "Severe AEs Table" + drill-down (ADAE)
 
-**6a.** 🖱️ **List table** with AE Severity, Actual Treatment, System Organ Class, Unique Subject Identifier, Sex, Dictionary-Derived Term and Analysis Start Date. Filter: AE Severity = SEVERE.
+**6a.** 🖱️ **List table** with AE Severity, Actual Treatment, Body System Organ Class, Unique Subject Identifier, Sex, Dictionary-Derived Term and Analysis Start Date. Add Page Prompts: AE Severity and Actual Treatment and Serious (Y|N).
 
 **6b. Drill-down.** Select the bar chart from Exercise 5 → **Actions** pane → **Page links** → **Severe AEs Table**. In view mode double-click the **SEVERE** bar.
 
-❓ *Which arm has the most subjects with a severe AE?* Low dose (16), not high dose (8). Does that prove a dose effect? No. Open the subjects first.
+❓ *Which arm has the most subjects with a severe AE?* Low dose (16), High dose (8). Does that prove a dose effect? No. Open the subjects first.
 
 ---
 
-## Exercise 7 – Page "AE by 5-Year Age Group"
+## Exercise 7 – Page "Subjects by 5-Year Age Group"
 
 **7a.** 🖱️ Right-click **Age** (ADSL) → **New custom category**. Create 5-year intervals 50–54 … 85–89 and name it **5-Year Age Grouping**.
 
-**7b.** 🖱️ **Bar chart.** Category: 5-Year Age Grouping. Measure: Subject Count. Group: Actual Treatment. Compare with the standard `AGEGR1` of ADSL (<65, 65-80, >80).
+**7b.** 🖱️ **Bar chart.** Category: 5-Year Age Grouping. Measure: Subject Count. Group: Actual Treatment. Sort by 5-Year Age Group> Descending. 
+
+Compare with the standard Pooled Age Group 1 `AGEGR1` of ADSL (<65, 65-80, >80). (Apply a Custom Sort to Pooled Age Group 1)
 
 ---
 
 ## Exercise 8 – Page "Subject Profile" (ADAE)
 
-🖱️ **List table** with subject, treatment, age, sex, AE start day, preferred term, severity, serious and causality. Add a **drop-down list** on Unique Subject Identifier.
+🖱️ **List table** with subject, treatment, age, sex, AE start day, preferred term, severity, serious and causality. Add a Page Prompt with **Text Input Control** on Unique Subject Identifier.
 
 Open these subjects:
 
@@ -112,7 +122,7 @@ Open these subjects:
 
 ## Exercise 9 – Page "AE on Body System"
 
-**9a.** 🖱️ **Bar chart.** Category: System Organ Class. Measure: Subject Count.
+**9a.** 🖱️ **Bar chart.** Category: Body System Organ Class. Measure: Subject Count.
 **9b.** 🖱️ **Bar chart.** Category: Dictionary-Derived Term. Measure: Subject Count. Lattice columns: Actual Treatment.
 **9c.** 🖱️ **Crosstab.** Rows: System Organ Class. Columns: Actual Treatment. Measure: Subject Count. Options → Totals.
 
