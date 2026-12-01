@@ -19,7 +19,7 @@ You will build a **"Safety Review"** report with one page per question.
 
 ## Exercise 0 – Load the tables
 
-Run `programs/01_load_data_to_cas.sas` (loads `ADSL`, `ADVS`, `ADLBC`, `ADLBHY`, `ADEDISH`). It derives `ADEDISH` with SAS code from `ADLBC`. Add the tables to a new report and save it as **Safety Review**. Use `Public` in a training environment, `CASUSER` for study data.
+Run `programs/01_load_data_to_cas.sas` (loads `ADSL`, `ADVS`, `ADLBC`, `ADLBHY`, `ADEDISH`). It derives `ADEDISH` with SAS code from `ADLBC`. Add the tables to a new report and save it as **Safety Review**. Use `Public` in a training environment, `CASUSER` for sensitive study data in a shared environment.
 
 > 💡 Each page uses one data source. All tables contain `USUBJID`. Define a **data source mapping** on `USUBJID` (Data pane → data source menu → **Map data sources**) so that a page prompt can filter all tables (Exercise 8).
 
