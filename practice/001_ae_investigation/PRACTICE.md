@@ -26,7 +26,7 @@ Each exercise has:
 ## Exercise 1 – Prepare the data items
 
 **1a. Subject Count.** `ADAE` has one row per AE, so *Frequency* counts **AE records**. Create a distinct count of **Unique Subject Identifier** in both tables and name it **Subject Count**.
-🖱️ Select ADAE in the Data Panel. 
+🖱️ Prepare Data Items:. 
 - Select ADAE in the Data Panel. Select Unique Subject Identifier>Right Click: New Calculation. Type: Distinct Count. Change the Name to Subject Count. Repeat for ADSL.
 - Select ADSL in the Data Panel. Select **Age**, expand >> and Change Aggregation to **Average**.
 - 🤖 `create an aggregation variable for usubjid of type distinct count and name it Subject Count in both datasources ADAE and ADSL`
@@ -39,10 +39,11 @@ Each exercise has:
 ---
 
 ## Exercise 2 – Page "Demography" (ADSL)
-Rename the Page1 to Demography.
-Build automatic charts of **Race**, **Sex** and **Ethnicity** × **Subject Count**, with **Actual Treatment** (`TRT01A`) as group. Add a **box plot** of **Age** by **Sex**.
-🤖 `create bar charts of race, sex and ethnicity by distinct count of usubjid grouped by Actual Treatment`
-🤖 `Add a boxplot of Age by Sex`
+🖱️Rename the Page1 to Demography.
+🖱️Build automatic charts of **Race**, **Sex** and **Ethnicity** × **Subject Count**, with **Actual Treatment** (`TRT01A`) as group. Add a **box plot** of **Age** by **Sex**.
+- 🤖 `create bar charts of race, sex and ethnicity by distinct count of usubjid grouped by Actual Treatment`
+- 🤖 `Add a boxplot of Age by Sex`
+
 ⚠️ Notice that the Colors of Treatment may not be consistent. (on Ethnicity, High Dose used Orange instead of Green as data color). You can ask Copilot to change the order of the data colors in the Etnicity bar chart.
 
 ✅ Check M1_01: Placebo: 86 / High Dose: 84 / Low Dose: 84 subjects per Treatment or arm.
