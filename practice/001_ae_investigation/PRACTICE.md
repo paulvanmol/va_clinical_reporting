@@ -29,8 +29,8 @@ Each exercise has:
 🖱️ Select ADAE in the Data Panel. 
 - Select ADAE in the Data Panel. Select Unique Subject Identifier>Right Click: New Calculation. Type: Distinct Count. Change the Name to Subject Count. Repeat for ADSL.
 - Select ADSL in the Data Panel. Select **Age**, expand >> and Change Aggregation to **Average**.
-🤖 `create an aggregation variable for usubjid of type distinct count and name it Subject Count in both datasources ADAE and ADSL`
-🤖 `Set the aggregation of **Age** to **Average**`
+- 🤖 `create an aggregation variable for usubjid of type distinct count and name it Subject Count in both datasources ADAE and ADSL`
+- 🤖 `Set the aggregation of **Age** to **Average**`
 
 **1b. Map the data sources.** In the Data pane choose the data source menu → **Map data**. Map `ADSL` and `ADAE` on `Unique Subject Identifier`. You need this in Exercises 9 and R to get the correct denominator.
 
@@ -39,20 +39,20 @@ Each exercise has:
 ---
 
 ## Exercise 2 – Page "Demography" (ADSL)
-
+Rename the Page1 to Demography.
 Build automatic charts of **Race**, **Sex** and **Ethnicity** × **Subject Count**, with **Actual Treatment** (`TRT01A`) as group. Add a **box plot** of **Age** by **Sex**.
-🤖 `create bar chart of Actual Treatment trt01a vs Planned Treatment`
-🤖 `create bar charts of race, sex and ethnicity by distinct count of usubjid grouped by trt01a`
+🤖 `create bar charts of race, sex and ethnicity by distinct count of usubjid grouped by Actual Treatment`
 🤖 `Add a boxplot of Age by Sex`
+⚠️ Notice that the Colors of Treatment may not be consistent. (on Ethnicity, High Dose used Orange instead of Green as data color). You can ask Copilot to change the order of the data colors in the Etnicity bar chart.
 
-
-✅ Check M1_01: 86 / 84 / 84 subjects per Treatment or arm.
+✅ Check M1_01: Placebo: 86 / High Dose: 84 / Low Dose: 84 subjects per Treatment or arm.
 
 ---
 
 ## Exercise 3 – Page "Arm Planned vs Actual" (ADSL)
-
-Build two pie charts: **Planned Treatment** (`TRT01P`) × Subject Count and **Actual Treatment** (`TRT01A`) × Subject Count. Add a **list table** with `USUBJID`, `TRT01P` and `TRT01A`. Use automatic actions on all objects.
+Add a new page, rename it to: Arm Planned vs Actual.
+Build two bar charts: **Planned Treatment** (`TRT01P`) × Subject Count and **Actual Treatment** (`TRT01A`) × Subject Count. Add a **list table** with `USUBJID`, `TRT01P` and `TRT01A`. Use automatic actions on all objects.
+🤖 `create bar chart of Actual Treatment (trt01a) vs Planned Treatment (trt01P)`
 
 ❓ *Which subjects received a different treatment than planned?*
 **Answer: none.** In this study `TRT01P` equals `TRT01A` for all 254 subjects. A result you can explain is also a check.
@@ -61,8 +61,8 @@ Build two pie charts: **Planned Treatment** (`TRT01P`) × Subject Count and **Ac
 
 ## Exercise 4 – Page "Arm by Sex" (ADSL)
 
-🖱️ **Bar chart.** Category: Actual Treatment. Measure: Subject Count. Group: Sex. Direction: horizontal.
-
+🖱️ Use ADSL Data Source, Select a **Bar chart.** Category: Actual Treatment. Measure: Subject Count. Group: Sex. Direction: horizontal.
+🤖 `Use Data Source ADSL to create bar chart of Actual Treatment (trt01a) group by Sex and measure Subject Count`
 > ⚠️ If the bars add up to about 1100 (or 1191), the chart uses Frequency on `ADAE` instead of Subject Count on `ADSL`.
 
 ---
