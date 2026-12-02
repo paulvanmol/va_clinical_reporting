@@ -4,8 +4,8 @@ Two hands-on modules that show how SAS Visual Analytics (SAS Viya) supports **in
 
 | Module | Report | Data | Time |
 |---|---|---|---|
-| **1** | AE Investigation: demography, TEAE incidence, severity, severe-AE drill-down, subject profile, reconciliation | `adsl`, `adae` | 75–90 min |
-| **2** | Safety Review: exposure, pulse, ALT shift, eDISH / Hy's Law, automated explanation, reconciliation | `adsl`, `advs`, `adlbc`, `adlbhy`, `adedish` | 90–105 min |
+| **1** | [AE Investigation](practice/001_ae_investigation/PRACTICE.md): demography, TEAE incidence, severity, severe-AE drill-down, subject profile, reconciliation | `adsl`, `adae` | 75–90 min |
+| **2** | [Safety Review](practice/002_safety_report/PRACTICE.md): exposure, pulse, ALT shift, eDISH / Hy's Law, automated explanation, reconciliation | `adsl`, `advs`, `adlbc`, `adlbhy`, `adedish` | 90–105 min |
 
 Each exercise can be done **manually** in the VA interface or with **SAS Viya Copilot** prompts.
 
