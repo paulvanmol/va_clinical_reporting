@@ -59,7 +59,8 @@ archive/synthetic_v1/     previous synthetic data, practices and report packages
 
 1. Clone the repository (`programs/00_git_clone.sas`) or download it as a zip.
 2. Adapt `datapath` and `caslib` at the top of `01_load_data_to_cas.sas` and run it.
-3. Open `practice/001_ae_investigation/PRACTICE.md`.
+3. Open [`practice/001_ae_investigation/PRACTICE.md`](practice/001_ae_investigation/PRACTICE.md).
+4. Open [`practice/002_safety_report/PRACTICE.md`](practice/002_safety_report/PRACTICE.md).
 
 ## Rebuild the data and the solutions (optional)
 
