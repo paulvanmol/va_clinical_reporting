@@ -138,7 +138,7 @@ Open these subjects:
 
 Filter on **AE Severity = SEVERE**, **Causality = PROBABLE** or **POSSIBLE**. Double-click a system organ class to reach the Subject Profile page.
 
-❓ *Which system organ classes show the clearest difference between placebo and xanomeline?* (General disorders and Skin disorders: application-site events.) Filter on `application site` terms and check M1_08.
+❓ Which system organ classes show the clearest difference between placebo and xanomeline?* (General disorders and Skin disorders: application-site events.) Filter on `application site` terms and check M1_08.
 ---
 
 ## Exercise R – Reconciliation checkpoint ⭐
