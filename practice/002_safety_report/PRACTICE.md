@@ -66,11 +66,11 @@ The CDISC pilot has no HbA1c. Use the same technique with `PARAMCD = GLUC` or `C
 
 ## Exercise 5 – Page "Lab Shift" (ADLBC)
 
-1. **Drop-down list** on Parameter, default ALT.
+1. **Drop-down list** on Parameter, default ALT. ALT stands for Alanine Aminotransferase, a liver enzyme measured in blood tests
 2. **Crosstab**: rows Actual Treatment and Baseline Range Indicator, columns Analysis Range Indicator, measure Subject Count. Filter: Analysis Relative Day ≥ 1.
 3. Alternative: **heat map**.
 
-❓ *How many subjects shift from normal to high on ALT, per arm?* SOLUTIONS.md uses the **worst post-baseline** value per subject (M2_05). The crosstab on all visits counts a subject in several cells. Explain the difference.
+❓ *How many subjects shift from normal to high on ALT (Alanine Aminotransferase), per Treatment (arm)?* SOLUTIONS.md uses the **worst post-baseline** value per subject (M2_05). The crosstab on all visits counts a subject in several cells. Explain the difference.
 
 ---
 
@@ -81,7 +81,8 @@ eDISH plots each subject's **peak ALT** against **peak total bilirubin**, both a
 1. `ADEDISH` already has **one row per subject** (derived by `programs/02_derive_edish.sas`). Open the program and read the derivation rules.
 2. **Scatter plot**: X = Peak ALT x ULN, Y = Peak Bilirubin x ULN, color = Actual Treatment, data tip = Unique Subject Identifier.
 3. **Reference lines** at X = 3 and Y = 2. Set both axes to a **logarithmic** scale.
-4. **Action**: selecting a point filters a list table on the same page, and a page link to the Subject Profile page.
+4. **List Table**: Add All Columns from ADEDISH Table. Add Display Rule for Peak ALT x ULN>3: Color Yellow and a second display rule Peak Bilirubin x ULN>2: Color Red.
+5. **Action**: selecting a point filters a list table on the same page, and a page link to the Subject Profile page.
 
 🤖 `in a new page create a scatter plot of peak ALT x ULN versus peak bilirubin x ULN per unique subject identifier colored by actual treatment, with reference lines at 3 on the x axis and 2 on the y axis`
 
@@ -104,9 +105,9 @@ eDISH plots each subject's **peak ALT** against **peak total bilirubin**, both a
 ## Exercise 8 – Page "Subject Profile"
 
 1. **Drop-down list** on Unique Subject Identifier as page prompt.
-2. **Line chart** (ADLBC) of ALT, AST and bilirubin × ULN by study day, reference line at 1.
-3. **Line chart** (ADVS) of pulse by study day.
-4. **Key value** (ADSL) for treatment duration and a text for discontinuation reason.
+2. **Line chart** (ADLBC) of Analysis Value (Average) by study day (Analysis Visit) grouped by Parameter Code, Filter to select Parameter Code: ALT, AST and bilirubin × ULN reference line at 1.
+3. **Line chart** (ADVS) of Analysis Value (Average) by Parameter Code by study day (Analysis Visit). Filter to select Parameter Code: PULSE
+4. **Key value** (ADSL) for treatment duration (Average) and a Lattice Category for discontinuation reason.
 5. Let the prompt filter all data sources through the `USUBJID` mapping.
 6. Page links from the eDISH scatter and the heart-rate list.
 
